@@ -1,0 +1,4 @@
+# Third-party reels: kept local, never committed (fork is public).
+*.jpg
+*.png
+*.mp4

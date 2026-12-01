@@ -1,0 +1,120 @@
+{
+  "$schema": "../registry.schema.json",
+  "id": "jx-reels",
+  "name": "JX Reels",
+  "number": "03",
+  "status": "draft",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "inspiration": "Vertical coding/tech talking-head reels from the user's References folder (chrispathway, sammymans): one-word white captions with a yellow keyword, screenshots popping in over the top third, big hook title, Comment-X call to action. Contact sheets in references/ (local only).",
+  "summary": "Punchy vertical reels where the speaker stays on screen and graphics act as evidence above their head. Use for coding, AI and learning content.",
+  "palette": {
+    "fg": "#FFFFFF",
+    "accent": "#FFE14D",
+    "panel": "#0D1117",
+    "ink": "#0B0B0B",
+    "notes": "No background color: footage is the background. White text, one yellow keyword per beat, dark panels for screenshots. Mirrored in tokens.css."
+  },
+  "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "serif": "Instrument Serif",
+    "hand": "Caveat",
+    "notes": "Inter 800-900 does nearly everything. Instrument Serif italic is one accent word in a hook; Caveat and JetBrains Mono only appear in the handwritten hook."
+  },
+  "motion": "Snappy: words pop from 85% with back.out(2.2) in ~0.14s, panels and bars rise with power3.out in ~0.32s, exits power2.in in ~0.2s. Held panels drift up ~10px so they never freeze.",
+  "transitions": "Hard cuts between beats; graphics pop on the spoken word and leave quickly.",
+  "cards": [
+    {
+      "id": "jx-reels.cap.word",
+      "tier": "captions",
+      "purpose": "caption",
+      "treatment": "word",
+      "file": "cards/captions/cap-word.html",
+      "slots": [
+        { "name": "words", "type": "list", "maxItems": 40, "maxChars": 14, "note": "one <span> per word; wrap the single keyword in <em>; retime each word to its transcript onset" }
+      ],
+      "duration": { "min": 1, "max": 60 },
+      "preview": { "mp4": "preview/jx-reels.cap.word.mp4", "poster": "preview/jx-reels.cap.word.png" }
+    },
+    {
+      "id": "jx-reels.cap.phrase",
+      "tier": "captions",
+      "purpose": "caption",
+      "treatment": "phrase",
+      "file": "cards/captions/cap-phrase.html",
+      "slots": [
+        { "name": "phrase", "type": "richtext", "maxChars": 32, "note": "words as <span class=\"w\">; <em> on exactly one keyword" }
+      ],
+      "duration": { "min": 1, "max": 4 },
+      "preview": { "mp4": "preview/jx-reels.cap.phrase.mp4", "poster": "preview/jx-reels.cap.phrase.png" }
+    },
+    {
+      "id": "jx-reels.t2.label.topbar",
+      "tier": "tier2",
+      "purpose": "label",
+      "treatment": "topbar",
+      "file": "cards/tier2/t2-label-topbar.html",
+      "slots": [
+        { "name": "number", "type": "number", "maxChars": 2 },
+        { "name": "title", "type": "text", "maxChars": 24 }
+      ],
+      "duration": { "min": 2, "max": 8 },
+      "preview": { "mp4": "preview/jx-reels.t2.label.topbar.mp4", "poster": "preview/jx-reels.t2.label.topbar.png" }
+    },
+    {
+      "id": "jx-reels.t2.screenshot.popin",
+      "tier": "tier2",
+      "purpose": "screenshot",
+      "treatment": "popin",
+      "file": "cards/tier2/t2-screenshot-popin.html",
+      "slots": [
+        { "name": "shot", "type": "image", "note": "real screenshot of the named site/repo/course as background-image; placeholder is a dark window skeleton" }
+      ],
+      "duration": { "min": 2, "max": 5 },
+      "preview": { "mp4": "preview/jx-reels.t2.screenshot.popin.mp4", "poster": "preview/jx-reels.t2.screenshot.popin.png" }
+    },
+    {
+      "id": "jx-reels.custom.hook.stack",
+      "tier": "custom",
+      "purpose": "hook",
+      "treatment": "stack",
+      "file": "cards/custom/hook-stack.html",
+      "slots": [
+        { "name": "big", "type": "text", "maxChars": 8 },
+        { "name": "sub", "type": "text", "maxChars": 24 },
+        { "name": "lead", "type": "text", "maxChars": 6, "note": "optional; empty hides it" },
+        { "name": "accent", "type": "text", "maxChars": 8, "note": "optional italic serif word" }
+      ],
+      "duration": { "min": 1.5, "max": 3 },
+      "preview": { "mp4": "preview/jx-reels.custom.hook.stack.mp4", "poster": "preview/jx-reels.custom.hook.stack.png" }
+    },
+    {
+      "id": "jx-reels.custom.hook.handwritten",
+      "tier": "custom",
+      "purpose": "hook",
+      "treatment": "handwritten",
+      "file": "cards/custom/hook-handwritten.html",
+      "slots": [
+        { "name": "line1", "type": "text", "maxChars": 10 },
+        { "name": "line2", "type": "text", "maxChars": 18 },
+        { "name": "line3", "type": "text", "maxChars": 10 }
+      ],
+      "duration": { "min": 1.5, "max": 3 },
+      "preview": { "mp4": "preview/jx-reels.custom.hook.handwritten.mp4", "poster": "preview/jx-reels.custom.hook.handwritten.png" }
+    },
+    {
+      "id": "jx-reels.custom.cta.comment",
+      "tier": "custom",
+      "purpose": "cta",
+      "treatment": "comment",
+      "file": "cards/custom/cta-comment.html",
+      "slots": [
+        { "name": "keyword", "type": "text", "maxChars": 8, "note": "longer keywords overflow 900px at 80px Inter 900" },
+        { "name": "sub", "type": "text", "maxChars": 36 }
+      ],
+      "duration": { "min": 2.5, "max": 5 },
+      "preview": { "mp4": "preview/jx-reels.custom.cta.comment.mp4", "poster": "preview/jx-reels.custom.cta.comment.png" }
+    }
+  ]
+}

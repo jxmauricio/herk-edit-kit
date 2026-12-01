@@ -1,7 +1,7 @@
 {
   "generated_by": "scripts/style-library/build-registry.mjs",
-  "styleCount": 2,
-  "cardCount": 406,
+  "styleCount": 3,
+  "cardCount": 413,
   "tiers": [
     "tier1",
     "tier2",
@@ -8592,6 +8592,165 @@
           "preview": {
             "mp4": "02-kallaway/preview/kallaway.t2.label.warning.mp4",
             "poster": "02-kallaway/preview/kallaway.t2.label.warning.png"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jx-reels",
+      "number": "03",
+      "name": "JX Reels",
+      "status": "draft",
+      "folder": "03-jx-reels",
+      "inspiration": "Vertical coding/tech talking-head reels from the user's References folder (chrispathway, sammymans): one-word white captions with a yellow keyword, screenshots popping in over the top third, big hook title, Comment-X call to action. Contact sheets in references/ (local only).",
+      "palette": {
+        "fg": "#FFFFFF",
+        "accent": "#FFE14D",
+        "panel": "#0D1117",
+        "ink": "#0B0B0B",
+        "notes": "No background color: footage is the background. White text, one yellow keyword per beat, dark panels for screenshots. Mirrored in tokens.css."
+      },
+      "fonts": {
+        "display": "Inter",
+        "body": "Inter",
+        "mono": "JetBrains Mono",
+        "serif": "Instrument Serif",
+        "hand": "Caveat",
+        "notes": "Inter 800-900 does nearly everything. Instrument Serif italic is one accent word in a hook; Caveat and JetBrains Mono only appear in the handwritten hook."
+      },
+      "cardCount": 7,
+      "cards": [
+        {
+          "id": "jx-reels.cap.word",
+          "style": "jx-reels",
+          "tier": "captions",
+          "purpose": "caption",
+          "file": "03-jx-reels/cards/captions/cap-word.html",
+          "slots": [
+            "words"
+          ],
+          "duration": {
+            "min": 1,
+            "max": 60
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.cap.word.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.cap.word.png"
+          }
+        },
+        {
+          "id": "jx-reels.cap.phrase",
+          "style": "jx-reels",
+          "tier": "captions",
+          "purpose": "caption",
+          "file": "03-jx-reels/cards/captions/cap-phrase.html",
+          "slots": [
+            "phrase"
+          ],
+          "duration": {
+            "min": 1,
+            "max": 4
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.cap.phrase.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.cap.phrase.png"
+          }
+        },
+        {
+          "id": "jx-reels.t2.label.topbar",
+          "style": "jx-reels",
+          "tier": "tier2",
+          "purpose": "label",
+          "file": "03-jx-reels/cards/tier2/t2-label-topbar.html",
+          "slots": [
+            "number",
+            "title"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 8
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.t2.label.topbar.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.t2.label.topbar.png"
+          }
+        },
+        {
+          "id": "jx-reels.t2.screenshot.popin",
+          "style": "jx-reels",
+          "tier": "tier2",
+          "purpose": "screenshot",
+          "file": "03-jx-reels/cards/tier2/t2-screenshot-popin.html",
+          "slots": [
+            "shot"
+          ],
+          "duration": {
+            "min": 2,
+            "max": 5
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.t2.screenshot.popin.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.t2.screenshot.popin.png"
+          }
+        },
+        {
+          "id": "jx-reels.custom.hook.stack",
+          "style": "jx-reels",
+          "tier": "custom",
+          "purpose": "hook",
+          "file": "03-jx-reels/cards/custom/hook-stack.html",
+          "slots": [
+            "big",
+            "sub",
+            "lead",
+            "accent"
+          ],
+          "duration": {
+            "min": 1.5,
+            "max": 3
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.custom.hook.stack.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.custom.hook.stack.png"
+          }
+        },
+        {
+          "id": "jx-reels.custom.hook.handwritten",
+          "style": "jx-reels",
+          "tier": "custom",
+          "purpose": "hook",
+          "file": "03-jx-reels/cards/custom/hook-handwritten.html",
+          "slots": [
+            "line1",
+            "line2",
+            "line3"
+          ],
+          "duration": {
+            "min": 1.5,
+            "max": 3
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.custom.hook.handwritten.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.custom.hook.handwritten.png"
+          }
+        },
+        {
+          "id": "jx-reels.custom.cta.comment",
+          "style": "jx-reels",
+          "tier": "custom",
+          "purpose": "cta",
+          "file": "03-jx-reels/cards/custom/cta-comment.html",
+          "slots": [
+            "keyword",
+            "sub"
+          ],
+          "duration": {
+            "min": 2.5,
+            "max": 5
+          },
+          "preview": {
+            "mp4": "03-jx-reels/preview/jx-reels.custom.cta.comment.mp4",
+            "poster": "03-jx-reels/preview/jx-reels.custom.cta.comment.png"
           }
         }
       ]

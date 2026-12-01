@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  JX REELS · custom · cta · COMMENT
+  Closing call to action: Comment "KEYWORD", with the keyword in yellow and a
+  small line about what they get. Mid-frame, beside the speaker. Transparent overlay.
+  Slots: keyword (max 8 chars), sub (~36 chars).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #cta-comment {
+        position: absolute; inset: 0; width: 1080px; height: 1920px;
+        background: transparent; overflow: hidden;
+      }
+      #cta-comment .cta {
+        position: absolute; left: var(--safe-left); right: var(--safe-left); top: 1240px;
+        text-align: center; text-shadow: var(--text-shadow);
+        font-family: var(--font-display);
+      }
+      #cta-comment .main { font-weight: 900; font-size: 80px; letter-spacing: -0.02em; color: var(--fg); }
+      #cta-comment .main .kw { color: var(--accent); display: inline-block; }
+      #cta-comment .sub { margin-top: 14px; font-weight: 700; font-size: var(--size-body); color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="cta-comment" data-composition-id="cta-comment" data-start="0" data-width="1080" data-height="1920">
+      <div class="cta">
+        <div class="main">Comment <span class="kw">“<span data-slot="keyword">GITHUB</span>”</span></div>
+        <div class="sub" data-slot="sub">and I’ll send you all 5 repos</div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#cta-comment .main", { autoAlpha: 0, y: 30, duration: 0.3, ease: "power3.out" }, 0)
+        .from("#cta-comment .kw", { scale: 0.6, duration: 0.24, ease: "back.out(2.2)" }, 0.18)
+        .to("#cta-comment .kw", { scale: 1.08, duration: 0.18, ease: "power1.inOut", yoyo: true, repeat: 3 }, 0.9)
+        .from("#cta-comment .sub", { autoAlpha: 0, y: 12, duration: 0.24, ease: "power3.out" }, 0.35)
+        .set({}, {}, 3.5);
+      window.__timelines["cta-comment"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  JX REELS · custom · hook · HANDWRITTEN
+  Three-line opening hook: handwritten yellow / white mono / handwritten yellow
+  ("Learn / Computer Vision / 1 week"). Sits top right of the safe area so a
+  B-roll clip can share the frame. Transparent overlay.
+  Slots: line1 (~10 chars), line2 (~18 chars), line3 (~10 chars).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #hook-handwritten {
+        position: absolute; inset: 0; width: 1080px; height: 1920px;
+        background: transparent; overflow: hidden;
+      }
+      #hook-handwritten .stack {
+        position: absolute; right: var(--safe-right); top: 240px;
+        text-align: center; text-shadow: var(--text-shadow);
+      }
+      #hook-handwritten .hand {
+        display: block; font-family: var(--font-hand); font-weight: 700;
+        font-size: 120px; line-height: 1; color: var(--accent);
+      }
+      #hook-handwritten .mono {
+        display: block; margin: 14px 0 6px;
+        font-family: var(--font-mono); font-weight: 700; font-size: 58px; color: var(--fg);
+      }
+      #hook-handwritten .l3 { transform: translateX(40px) rotate(-3deg); }
+    </style>
+  </head>
+  <body>
+    <div id="hook-handwritten" data-composition-id="hook-handwritten" data-start="0" data-width="1080" data-height="1920">
+      <div class="stack">
+        <span class="hand" data-slot="line1">Learn</span>
+        <span class="mono" data-slot="line2">Computer Vision</span>
+        <span class="hand l3" data-slot="line3">1 week</span>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#hook-handwritten .hand:first-child", { autoAlpha: 0, clipPath: "inset(0 100% 0 0)", duration: 0.35, ease: "power2.out" }, 0)
+        .from("#hook-handwritten .mono", { autoAlpha: 0, y: 14, duration: 0.24, ease: "power3.out" }, 0.3)
+        .from("#hook-handwritten .l3", { autoAlpha: 0, clipPath: "inset(0 100% 0 0)", duration: 0.35, ease: "power2.out" }, 0.55)
+        .to("#hook-handwritten .stack", { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, 2.8);
+      window.__timelines["hook-handwritten"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  JX REELS · caption · WORD
+  One word at a time at chest height. Heavy white Inter, no box behind it.
+  Mark the keyword with <em> (it turns yellow). Retime each word to its real
+  onset from the transcript; the demo timing below is evenly spaced.
+  Slots: words (list, one word per <span>).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #cap-word {
+        position: absolute; inset: 0; width: 1080px; height: 1920px;
+        background: transparent; overflow: hidden;
+      }
+      #cap-word .words { position: absolute; left: 0; right: 0; top: var(--caption-y); }
+      #cap-word .words span {
+        position: absolute; left: 50%; top: 0;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-display); font-weight: 900;
+        font-size: var(--size-caption); letter-spacing: -0.02em;
+        color: var(--fg); text-shadow: var(--text-shadow);
+        white-space: nowrap; visibility: hidden;
+      }
+      #cap-word .words em { font-style: normal; color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="cap-word" data-composition-id="cap-word" data-start="0" data-width="1080" data-height="1920">
+      <div class="words" data-slot="words">
+        <span>If</span><span>I</span><span>had</span><span>to</span><span><em>relearn</em></span><span>coding</span><span>in</span><span>2026.</span>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const words = gsap.utils.toArray("#cap-word .words span");
+      const step = 0.32; // demo spacing; real edits use transcript word onsets
+      words.forEach((w, i) => {
+        const t = i * step;
+        tl.set(w, { visibility: "visible" }, t)
+          .fromTo(w, { scale: 0.85, yPercent: -40 }, { scale: 1, yPercent: -50, duration: 0.14, ease: "back.out(2.2)" }, t);
+        if (i < words.length - 1) tl.set(w, { visibility: "hidden" }, t + step);
+      });
+      tl.to(words[words.length - 1], { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, words.length * step + 0.4);
+      window.__timelines["cap-word"] = tl;
+    </script>
+  </body>
+</html>

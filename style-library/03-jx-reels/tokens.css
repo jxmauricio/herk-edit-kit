@@ -1,0 +1,53 @@
+/* ============================================================================
+   JX REELS — style tokens
+   Single source of palette / type / motion for every card in this style.
+   Cards reference these vars and never hardcode colors, fonts or easings.
+   Vertical 1080x1920 reels: talking head stays on screen, graphics overlay it.
+   See DESIGN.md for the why.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root {
+  /* --- palette (mirror style.json + DESIGN.md) ----------------------------- */
+  --fg: #ffffff;                       /* captions, body text */
+  --accent: #ffe14d;                   /* THE keyword yellow: one per beat */
+  --accent-rgb: 255, 225, 77;
+  --panel: #0d1117;                    /* screenshot / window panel */
+  --panel-edge: rgba(255, 255, 255, 0.14);
+  --ink: #0b0b0b;                      /* text on a yellow chip */
+  --muted: rgba(255, 255, 255, 0.72);
+
+  /* legibility over real footage (no boxes behind captions) */
+  --text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 6px 22px rgba(0, 0, 0, 0.55);
+  --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+
+  /* --- typography ---------------------------------------------------------- */
+  --font-display: "Inter", system-ui, sans-serif;            /* captions, bars, hooks */
+  --font-serif: "Instrument Serif", Georgia, serif;          /* italic accent word only */
+  --font-hand: "Caveat", "Comic Sans MS", cursive;           /* handwritten hook only */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;    /* code-ish hook line */
+
+  --size-hook: 150px;
+  --size-caption: 84px;
+  --size-caption-phrase: 64px;
+  --size-bar: 44px;
+  --size-body: 38px;
+
+  /* --- canvas + phone-safe region (1080x1920) ------------------------------ */
+  --safe-left: 90px;
+  --safe-right: 150px;                 /* social UI lives on the right edge */
+  --safe-top: 200px;
+  --safe-bottom: 320px;                /* caption/handle UI at the bottom */
+  --caption-y: 1180px;                 /* caption baseline: chest height, below the face */
+
+  /* --- motion: snappy, punchy, never floaty -------------------------------- */
+  --ease-pop: back.out(2.2);           /* GSAP: word pops, chips */
+  --ease-in: power3.out;               /* GSAP: panels and bars entering */
+  --ease-out: power2.in;               /* GSAP: exits */
+  --dur-pop: 0.14s;
+  --dur-in: 0.32s;
+  --dur-out: 0.2s;
+
+  --radius: 18px;
+}

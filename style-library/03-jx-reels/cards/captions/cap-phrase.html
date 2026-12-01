@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  JX REELS · caption · PHRASE
+  A short phrase (two lines max) at chest height. Words appear on their onsets;
+  the one <em> keyword is yellow. No box behind the text.
+  Slots: phrase (richtext, <em> on exactly one word, ~32 chars).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      #cap-phrase {
+        position: absolute; inset: 0; width: 1080px; height: 1920px;
+        background: transparent; overflow: hidden;
+      }
+      #cap-phrase .phrase {
+        position: absolute; left: var(--safe-left); right: var(--safe-left);
+        top: var(--caption-y); transform: translateY(-50%);
+        text-align: center;
+        font-family: var(--font-display); font-weight: 800;
+        font-size: var(--size-caption-phrase); line-height: 1.08; letter-spacing: -0.015em;
+        color: var(--fg); text-shadow: var(--text-shadow);
+      }
+      #cap-phrase .phrase em { font-style: normal; color: var(--accent); }
+      #cap-phrase .phrase .w { display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div id="cap-phrase" data-composition-id="cap-phrase" data-start="0" data-width="1080" data-height="1920">
+      <div class="phrase" data-slot="phrase">
+        <span class="w">Loading</span> <span class="w">images,</span> <span class="w">changing</span> <span class="w"><em>colors,</em></span>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const words = gsap.utils.toArray("#cap-phrase .w");
+      // demo onsets; real edits set each word to its transcript onset
+      tl.from(words, { autoAlpha: 0, scale: 0.85, y: 10, duration: 0.14, ease: "back.out(2.2)", stagger: 0.28 }, 0)
+        .to("#cap-phrase .phrase", { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, words.length * 0.28 + 0.8);
+      window.__timelines["cap-phrase"] = tl;
+    </script>
+  </body>
+</html>
